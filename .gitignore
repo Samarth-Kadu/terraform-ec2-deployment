@@ -1,0 +1,22 @@
+# Terraform directories
+.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Terraform variables
+*.tfvars
+*.tfvars.json
+
+# SSH keys
+*.pem
+*.pub
+terra-key-ec2
+
+# Sensitive files
+*.key
+.env
+
+# Terraform crash logs
+crash.log
