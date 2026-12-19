@@ -127,27 +127,6 @@ While working on this project, I got practical experience with:
 7. Connecting to EC2 instances using SSH.
 8. Using Git and GitHub to maintain my project.
 
-## Key Learning Outcomes
-
--> Infrastructure as Code using Terraform.
-
--> AWS provider configuration.
-
--> EC2 provisioning and management.
-
--> Terraform variables and outputs.
-
--> Terraform state management.
-
--> Bash scripting and EC2 User Data.
-
--> Linux package management.
-
--> Nginx installation and service management.
-
--> SSH connectivity.
-
--> Git and GitHub version control.
 
 ## Author
 
