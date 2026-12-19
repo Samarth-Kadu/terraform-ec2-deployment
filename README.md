@@ -2,38 +2,39 @@
 
 ## Project Overview
 
-This project demonstrates provisioning and managing AWS EC2 infrastructure using Terraform (Infrastructure as Code).
+In this project, I used Terraform to deploy and manage an EC2 instance on AWS.
 
-The project uses Terraform to configure an EC2 instance, manage infrastructure through reusable configuration files, and retrieve instance details through Terraform outputs.
+My main goal was to get some hands-on experience with Terraform and understand how we can create and manage AWS resources without doing everything manually from the AWS Console.
 
-It also demonstrates deploying an Nginx web server on Ubuntu.
+I deployed an Ubuntu EC2 instance in the ap-south-1 region and configured an Nginx web server on it. I also worked with Terraform variables, outputs, state files and Bash scripting during this project.
 
-## Technologies Used
+## Tools & Technologies
 
-- AWS EC2
-- Terraform
-- AWS
-- Ubuntu Linux
-- Nginx
-- Bash scripting
-- Git and GitHub
-- SSH
+AWS EC2
+Terraform
+Ubuntu Linux
+Nginx
+Bash Scripting
+Git & GitHub
+SSH
 
-## Project Architecture
 
-Terraform manages an Ubuntu EC2 instance in the AWS Mumbai region (`ap-south-1`).
+## EC2 Instance Configuration
 
-The instance is configured with:
-- EC2 instance type: t3.micro
-- Ubuntu AMI
-- Existing AWS key pair
-- Existing security group
-- 8 GB gp3 root volume
-- Nginx web server
+Here are the configurations I used for my EC2 instance:
+
+#Configuration                  #Details
+1. AWS Region   -------->    Mumbai (ap-south-1)
+2. Instance Type-------->    t3.micro
+3. Operating System----->    Ubuntu
+4. Key Pair ------------>    Existing AWS Key Pair
+5. Security Group ------>    Existing Security Group
+6. Storage ------------->    8 GB (gp3)
+7.Web Server ----------->    Nginix
+
 
 ## Project Structure
 
-```text
 terraform-EC2/
 ├── .gitignore
 ├── .terraform.lock.hcl
@@ -43,7 +44,7 @@ terraform-EC2/
 ├── outputs.tf
 ├── install_nginx.sh
 └── README.md
-```
+
 
 ## File Description
 
@@ -97,38 +98,46 @@ terraform output
 
 ## Nginx Web Server
 
-The project includes a Bash script named `install_nginx.sh`.
+Nginx Installation
 
-It contains commands to:
-- Update Ubuntu packages.
-- Install Nginx.
-- Enable the Nginx service.
-- Start the Nginx service.
+I created a Bash script called install_nginx.sh for installing Nginx on the Ubuntu instance.
 
-For a newly created EC2 instance, Terraform can pass this script through EC2 User Data to automate installation during initial boot.
+The script performs the following tasks:
 
-**Note:** The existing EC2 instance used during this project was already created before the User Data script was configured. Nginx was therefore installed manually on that instance.
+-> Updates the Ubuntu packages.
+-> Installs Nginx.
+-> Enables the Nginx service.
+-> Starts the Nginx service.
 
-## Security Considerations
+I also explored how EC2 User Data can be used to execute this script automatically when an instance is launched.
 
-- SSH private keys are excluded from Git.
-- Terraform state files are excluded from Git.
-- AWS credentials and sensitive variables should never be committed.
-- SSH access should be restricted to trusted IP addresses.
-- HTTP access should only be enabled when required.
+In my case, the EC2 instance was already created before I configured User Data, so I installed Nginx manually on the existing instance and checked whether the web server was running properly.
+
+## What I learned
+
+While working on this project, I got practical experience with:
+
+-> Creating and managing EC2 instances using Terraform.
+-> Configuring the AWS provider.
+-> Working with Terraform variables and outputs.
+-> Understanding how Terraform state works.
+-> Using basic Bash scripts for automation.
+-> Installing and managing services in Ubuntu.
+-> Connecting to EC2 instances using SSH.
+->Using Git and GitHub to maintain my project.
 
 ## Key Learning Outcomes
 
-- Infrastructure as Code using Terraform.
-- AWS provider configuration.
-- EC2 provisioning and management.
-- Terraform variables and outputs.
-- Terraform state management.
-- Bash scripting and EC2 User Data.
-- Linux package management.
-- Nginx installation and service management.
-- SSH connectivity.
-- Git and GitHub version control.
+-> Infrastructure as Code using Terraform.
+-> AWS provider configuration.
+-> EC2 provisioning and management.
+-> Terraform variables and outputs.
+-> Terraform state management.
+-> Bash scripting and EC2 User Data.
+-> Linux package management.
+-> Nginx installation and service management.
+-> SSH connectivity.
+-> Git and GitHub version control.
 
 ## Author
 
